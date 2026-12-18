@@ -2724,7 +2724,7 @@ export default function Sidebar() {
 
         {/* PROFIL & LOGOUT FOOTER */}
         <div
-          className={`border-t border-slate-800 p-4 shrink-0 flex items-center bg-slate-900 ${isCollapsed ? "justify-center px-0" : "justify-between"
+          className={`border-t border-slate-800 p-4 shrink-0 flex items-center bg-blue-900 ${isCollapsed ? "justify-center px-0" : "justify-between"
             }`}
         >
           {!isCollapsed && (
