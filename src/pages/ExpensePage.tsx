@@ -5708,7 +5708,7 @@
 //             {/* Kertas Dokumen KBD */}
 //             <div className="p-8 sm:p-12 text-black font-sans text-sm">
 //               <div className="text-base font-bold mb-7">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </div>
 
 //               <div className="text-center font-bold mb-5">
@@ -6774,7 +6774,7 @@
 //             {/* Kertas Dokumen KBD */}
 //             <div className="p-8 sm:p-12 text-black font-sans text-sm">
 //               <div className="text-base font-bold mb-7">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </div>
 
 //               <div className="text-center font-bold mb-5">
@@ -7925,7 +7925,7 @@
 //             {/* Kertas Dokumen KBD */}
 //             <div className="p-8 sm:p-12 text-black font-sans text-sm">
 //               <div className="text-base font-bold mb-7">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </div>
 
 //               <div className="text-center font-bold mb-5">
@@ -9365,7 +9365,7 @@
 //             {/* Kertas Dokumen KBD */}
 //             <div className="p-8 sm:p-12 text-black font-sans text-sm">
 //               <div className="text-base font-bold mb-7">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </div>
 
 //               <div className="text-center font-bold mb-5">
@@ -9642,7 +9642,7 @@
 //   </style>
 // </head>
 // <body>
-//   <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//   <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 
 //   <div class="title-block">
 //     <div class="report-title">${escapeHtml(data.reportTitle)}</div>
@@ -11128,7 +11128,7 @@
 //   </style>
 // </head>
 // <body>
-//   <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//   <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 
 //   <div class="title-block">
 //     <div class="report-title">${escapeHtml(data.reportTitle)}</div>
@@ -12654,7 +12654,7 @@
 //   </style>
 // </head>
 // <body>
-//   <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//   <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 
 //   <div class="title-block">
 //     <div class="report-title">ANGGARAN DANA</div>
@@ -14488,7 +14488,7 @@
 //   </style>
 // </head>
 // <body>
-//   <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//   <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 
 //   <div class="title-block">
 //     <div class="report-title">ANGGARAN DANA</div>
@@ -16810,7 +16810,7 @@ const buildKbdHtml = (data: KbdPrintData, labels: KbdPrintLabels): string => {
   </style>
 </head>
 <body>
-  <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+  <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 
   <div class="title-block">
     <div class="report-title">ANGGARAN DANA</div>

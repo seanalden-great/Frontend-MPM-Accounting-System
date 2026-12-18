@@ -592,7 +592,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-teal-700 pb-2 mb-3">
 //                 <div>
 //                   <div className="text-base font-bold text-teal-700">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Sistem Informasi Inventori &amp; Distribusi Gula
@@ -1438,7 +1438,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-teal-700 pb-2 mb-3">
 //                 <div>
 //                   <div className="text-base font-bold text-teal-700">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Sistem Informasi Inventori &amp; Distribusi Gula
@@ -2641,7 +2641,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-teal-700 pb-2 mb-3">
 //                 <div>
 //                   <div className="text-base font-bold text-teal-700">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Sistem Informasi Inventori &amp; Distribusi Gula
@@ -3054,7 +3054,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">Sistem Informasi Inventori &amp; Distribusi Gula</div>
 //     </div>
 //     <div class="doc-title">LAPORAN STOK &amp; MUTASI GULA HARIAN</div>
@@ -4297,7 +4297,7 @@ const buildInventoryReportHtml = (
 <body>
   <div class="header">
     <div>
-      <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+      <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
       <div class="company-sub">${escapeHtml(labels.sub)}</div>
     </div>
     <div class="doc-title">${escapeHtml(labels.docTitle)}</div>

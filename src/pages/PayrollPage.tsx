@@ -2705,7 +2705,7 @@
 //             <div className="p-8 sm:p-10 text-slate-800 text-sm font-sans">
 //               <div className="text-center border-b-2 border-black pb-5 mb-7">
 //                 <div className="text-2xl font-bold tracking-wider">
-//                   PT BERLIAN MANDIRI PERKASA
+//                   PT MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm text-slate-500 mt-1">
 //                   SLIP GAJI KARYAWAN (CONFIDENTIAL)
@@ -3723,7 +3723,7 @@
 //             <div className="p-8 sm:p-10 text-slate-800 text-sm font-sans">
 //               <div className="text-center border-b-2 border-black pb-5 mb-7">
 //                 <div className="text-2xl font-bold tracking-wider">
-//                   PT BERLIAN MANDIRI PERKASA
+//                   PT MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm text-slate-500 mt-1">
 //                   SLIP GAJI KARYAWAN (CONFIDENTIAL)
@@ -5270,7 +5270,7 @@
 //             <div className="p-8 sm:p-10 text-slate-800 text-sm font-sans">
 //               <div className="text-center border-b-2 border-black pb-5 mb-7">
 //                 <div className="text-2xl font-bold tracking-wider">
-//                   PT BERLIAN MANDIRI PERKASA
+//                   PT MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm text-slate-500 mt-1">
 //                   SLIP GAJI KARYAWAN (CONFIDENTIAL)
@@ -5596,7 +5596,7 @@ const buildSalarySlipHtml = (
 </head>
 <body>
   <div class="header">
-    <div class="company-name">PT BERLIAN MANDIRI PERKASA</div>
+    <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
     <div class="slip-sub">${escapeHtml(labels.slipTitle)}</div>
     <div class="period">${escapeHtml(labels.periodText)}</div>
   </div>

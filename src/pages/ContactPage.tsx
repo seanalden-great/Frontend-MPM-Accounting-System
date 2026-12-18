@@ -1355,7 +1355,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -2265,7 +2265,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -3376,7 +3376,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -3599,7 +3599,7 @@
 // </head>
 // <body>
 //   <div class="header">
-//     <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//     <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //     <div class="report-title">${escapeHtml(data.reportName)}</div>
 //     <div class="print-meta">Dicetak pada: ${escapeHtml(printedAt)}</div>
 //   </div>
@@ -4754,7 +4754,7 @@
 // </head>
 // <body>
 //   <div class="header">
-//     <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//     <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //     <div class="report-title">${escapeHtml(
 //       data.reportName || labels.defaultTitle
 //     )}</div>
@@ -5959,7 +5959,7 @@ const buildContactReportHtml = (
 </head>
 <body>
   <div class="header">
-    <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+    <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
     <div class="report-title">${escapeHtml(
       data.reportName || labels.defaultTitle
     )}</div>

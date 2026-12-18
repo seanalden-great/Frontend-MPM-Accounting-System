@@ -60,7 +60,7 @@
 //             {isProfitLoss ? <BarChart3 className="text-blue-600" size={28} /> : <Scale className="text-emerald-600" size={28} />}
 //             {isProfitLoss ? "Laporan Laba Rugi" : "Neraca Keuangan (Balance Sheet)"}
 //           </h1>
-//           <p className="text-slate-500 mt-1">PT Berlian Mandiri Perkasa</p>
+//           <p className="text-slate-500 mt-1">PT Mekatata Perkasa Makmur</p>
 //         </div>
 //       </div>
 
@@ -384,7 +384,7 @@
 //               </>
 //             )}
 //           </h1>
-//           <p className="text-slate-500 mt-1">PT Berlian Mandiri Perkasa</p>
+//           <p className="text-slate-500 mt-1">PT Mekatata Perkasa Makmur</p>
 //         </div>
 //       </div>
 
@@ -1111,7 +1111,7 @@
 //               </>
 //             )}
 //           </h1>
-//           <p className="text-slate-500 mt-1">PT Berlian Mandiri Perkasa</p>
+//           <p className="text-slate-500 mt-1">PT Mekatata Perkasa Makmur</p>
 //         </div>
 //       </div>
 
@@ -2632,7 +2632,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-blue-900 pb-2 mb-4">
 //                 <div>
 //                   <div className="text-[17px] font-bold text-blue-900">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Laporan Keuangan Resmi Sistem ERP
@@ -4277,7 +4277,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-blue-900 pb-2 mb-4">
 //                 <div>
 //                   <div className="text-[17px] font-bold text-blue-900">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Laporan Keuangan Resmi Sistem ERP
@@ -6578,7 +6578,7 @@
 //               <div className="flex justify-between items-end border-b-2 border-blue-900 pb-2 mb-4">
 //                 <div>
 //                   <div className="text-[17px] font-bold text-blue-900">
-//                     PT. BERLIAN MANDIRI PERKASA
+//                     PT. MEKATATA PERKASA MAKMUR
 //                   </div>
 //                   <div className="text-[10px] text-slate-500">
 //                     Laporan Keuangan Resmi Sistem ERP
@@ -7492,7 +7492,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">Laporan Keuangan Resmi Sistem ERP</div>
 //     </div>
 //     <div class="header-right">
@@ -9711,7 +9711,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">${escapeHtml(labels.printSub)}</div>
 //     </div>
 //     <div class="header-right">
@@ -12005,7 +12005,7 @@ const buildFinancialReportHtml = (
 <body>
   <div class="header">
     <div>
-      <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+      <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
       <div class="company-sub">${escapeHtml(labels.printSub)}</div>
     </div>
     <div class="header-right">
@@ -12757,7 +12757,7 @@ export default function FinancialReportPage() {
             )}
           </h1>
           <p className="text-slate-500 dark:text-slate-400 mt-1">
-            PT Berlianmandiri Perkasa
+            PT Mekatata Perkasa Makmur
           </p>
         </div>
 

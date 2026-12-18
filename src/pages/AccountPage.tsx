@@ -33,7 +33,7 @@
 
 //       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-300 overflow-x-auto">
 //         <div className="mb-6 text-center sm:text-left">
-//           <h2 className="text-xl font-bold font-sans">PT. BERLIAN MANDIRI PERKASA</h2>
+//           <h2 className="text-xl font-bold font-sans">PT. MEKATATA PERKASA MAKMUR</h2>
 //           <p className="text-lg font-semibold mt-1">Chart of Account</p>
 //         </div>
 
@@ -169,7 +169,7 @@
 //       {/* --- TABEL COA --- */}
 //       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-300 overflow-x-auto">
 //         <div className="mb-6 text-center sm:text-left">
-//           <h2 className="text-xl font-bold font-sans">PT. BERLIAN MANDIRI PERKASA</h2>
+//           <h2 className="text-xl font-bold font-sans">PT. MEKATATA PERKASA MAKMUR</h2>
 //           <p className="text-lg font-semibold mt-1">Chart of Account</p>
 //         </div>
 
@@ -2091,7 +2091,7 @@
 //         <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
 //           <div className="text-center sm:text-left">
 //             <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-//               PT. BERLIAN MANDIRI PERKASA
+//               PT. MEKATATA PERKASA MAKMUR
 //             </h2>
 //             <p className="text-lg font-semibold mt-1 text-slate-700 dark:text-slate-300">
 //               Chart of Account
@@ -2459,7 +2459,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -3000,7 +3000,7 @@
 //         <div className="mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
 //           <div className="text-center sm:text-left">
 //             <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-//               PT. BERLIAN MANDIRI PERKASA
+//               PT. MEKATATA PERKASA MAKMUR
 //             </h2>
 //             <p className="text-lg font-semibold mt-1 text-slate-700 dark:text-slate-300">
 //               Chart of Account
@@ -3380,7 +3380,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -3997,7 +3997,7 @@
 //           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
 //             <div className="text-center sm:text-left">
 //               <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </h2>
 //               <p className="text-lg font-semibold mt-1 text-slate-700 dark:text-slate-300">
 //                 Chart of Account
@@ -4505,7 +4505,7 @@
 //             <div className="p-8 text-black text-xs font-sans overflow-x-auto">
 //               <div className="text-center mb-6">
 //                 <div className="text-lg font-bold">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-sm font-bold mt-1">
 //                   {printData.reportName}
@@ -4818,7 +4818,7 @@
 // </head>
 // <body>
 //   <div class="header">
-//     <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//     <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //     <div class="report-title">${escapeHtml(data.reportName)}</div>
 //     <div class="print-meta">Dicetak pada: ${escapeHtml(printedAt)}</div>
 //   </div>
@@ -5314,7 +5314,7 @@
 //           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
 //             <div className="text-center sm:text-left">
 //               <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-//                 PT. BERLIAN MANDIRI PERKASA
+//                 PT. MEKATATA PERKASA MAKMUR
 //               </h2>
 //               <p className="text-lg font-semibold mt-1 text-slate-700 dark:text-slate-300">
 //                 Chart of Account
@@ -5985,7 +5985,7 @@ const buildCoaReportHtml = (
 </head>
 <body>
   <div class="header">
-    <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+    <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
     <div class="report-title">${escapeHtml(data.reportName)}</div>
     <div class="print-meta">${escapeHtml(labels.printedAt)} ${escapeHtml(
     printedAt
@@ -6559,7 +6559,7 @@ export default function AccountPage() {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="text-center sm:text-left">
               <h2 className="text-xl font-bold text-slate-800 dark:text-white">
-                PT. BERLIAN MANDIRI PERKASA
+                PT. MEKATATA PERKASA MAKMUR
               </h2>
               <p className="text-lg font-semibold mt-1 text-slate-700 dark:text-slate-300">
                 {t("accounts.tableSubtitle")}

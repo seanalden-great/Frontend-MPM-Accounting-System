@@ -2823,7 +2823,7 @@ const buildPurchaseAgingHtml = (params: {
 <body>
   <div class="header">
     <div>
-      <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+      <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
       <div class="company-sub">${escapeHtml(subtitle)}</div>
     </div>
     <div class="header-right">

@@ -2810,7 +2810,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">${escapeHtml(subtitle)}</div>
 //     </div>
 //     <div class="header-right">
@@ -3675,7 +3675,7 @@ const buildWhatsAppBillingUrl = (
       ? [
           `Hello *${row.customer}*,`,
           "",
-          "This is a polite payment reminder from *PT. Berlian Mandiri Perkasa* regarding your overdue invoice:",
+          "This is a polite payment reminder from *PT. Mekatata Perkasa Makmur* regarding your overdue invoice:",
           "",
           `• Invoice No.: *${row.reference_no}*`,
           `• Due Date: ${dueDateStr} (${row.days_overdue} days overdue)`,
@@ -3688,7 +3688,7 @@ const buildWhatsAppBillingUrl = (
       : [
           `Hello *${row.customer}*,`,
           "",
-          "This is a friendly payment reminder from *PT. Berlian Mandiri Perkasa* regarding your upcoming invoice:",
+          "This is a friendly payment reminder from *PT. Mekatata Perkasa Makmur* regarding your upcoming invoice:",
           "",
           `• Invoice No.: *${row.reference_no}*`,
           `• Due Date: ${dueDateStr}`,
@@ -3703,7 +3703,7 @@ const buildWhatsAppBillingUrl = (
       ? [
           `Halo *${row.customer}*,`,
           "",
-          "Kami dari *PT. Berlian Mandiri Perkasa* ingin mengingatkan bahwa tagihan berikut telah melewati tanggal jatuh tempo:",
+          "Kami dari *PT. Mekatata Perkasa Makmur* ingin mengingatkan bahwa tagihan berikut telah melewati tanggal jatuh tempo:",
           "",
           `• No. Invoice: *${row.reference_no}*`,
           `• Jatuh Tempo: ${dueDateStr} (Terlambat ${row.days_overdue} hari)`,
@@ -3716,7 +3716,7 @@ const buildWhatsAppBillingUrl = (
       : [
           `Halo *${row.customer}*,`,
           "",
-          "Kami dari *PT. Berlian Mandiri Perkasa* ingin menginformasikan pengingat tagihan berikut:",
+          "Kami dari *PT. Mekatata Perkasa Makmur* ingin menginformasikan pengingat tagihan berikut:",
           "",
           `• No. Invoice: *${row.reference_no}*`,
           `• Jatuh Tempo: ${dueDateStr}`,
@@ -3884,7 +3884,7 @@ const buildSalesAgingHtml = (params: {
 <body>
   <div class="header">
     <div>
-      <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+      <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
       <div class="company-sub">${escapeHtml(subtitle)}</div>
     </div>
     <div class="header-right">

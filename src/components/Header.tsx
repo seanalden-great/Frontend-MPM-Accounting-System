@@ -2484,7 +2484,7 @@ export default function Header({
 
         <div className="flex items-center gap-4">
           <span className="text-xs font-bold text-orange-400 hidden md:block">
-            PT BERLIANMANDIRI PERKASA
+            PT MEKATATA PERKASA MAKMUR
           </span>
 
           <div className="flex items-center gap-3 text-slate-400 dark:text-slate-500 border-l border-slate-200 dark:border-slate-700 pl-4 transition-colors">

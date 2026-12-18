@@ -6822,7 +6822,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -7387,7 +7387,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -7842,7 +7842,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -8308,7 +8308,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -8782,7 +8782,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -9256,7 +9256,7 @@ const terbilangId = (value: number): string => {
 //   labels: InvoicePrintLabels,
 //   formatDateFn: (s?: string | null) => string
 // ): string => {
-//   const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+//   const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
 //   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
 //   const companyContacts = [
 //     company?.phone ? `Telp: ${company.phone}` : "",
@@ -9724,7 +9724,7 @@ const buildInvoiceHtml = (
   labels: InvoicePrintLabels,
   formatDateFn: (s?: string | null) => string
 ): string => {
-  const companyName = (company?.name || "PT. BERLIAN MANDIRI PERKASA").trim();
+  const companyName = (company?.name || "PT. MEKATATA PERKASA MAKMUR").trim();
   const companyAddress = (company?.address || "Surabaya, Jawa Timur").trim();
   const companyContacts = [
     company?.phone ? `Telp: ${company.phone}` : "",

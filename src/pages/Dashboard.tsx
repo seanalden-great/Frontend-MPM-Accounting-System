@@ -38,7 +38,7 @@
 //       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
 //         <div>
 //           <h2 className="text-3xl font-bold text-slate-800">Dashboard Keuangan</h2>
-//           <p className="text-slate-500 mt-1">Ringkasan bisnis PT Berlian Mandiri Perkasa (Bulan Ini)</p>
+//           <p className="text-slate-500 mt-1">Ringkasan bisnis PT Mekatata Perkasa Makmur (Bulan Ini)</p>
 //         </div>
 //         <div className="flex gap-2">
 //           <button className="flex items-center gap-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 px-4 py-2 rounded-lg font-medium transition-colors shadow-sm">
@@ -510,7 +510,7 @@
 //             Dashboard Keuangan
 //           </h2>
 //           <p className="text-slate-500 mt-1">
-//             Ringkasan bisnis PT Berlian Mandiri Perkasa (Bulan {currentMonthYear})
+//             Ringkasan bisnis PT Mekatata Perkasa Makmur (Bulan {currentMonthYear})
 //           </p>
 //         </div>
 

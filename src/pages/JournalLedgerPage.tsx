@@ -2392,7 +2392,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">Sistem Informasi Akuntansi &amp; Keuangan</div>
 //     </div>
 //     <div>
@@ -3388,7 +3388,7 @@
 // <body>
 //   <div class="header">
 //     <div>
-//       <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//       <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //       <div class="company-sub">${escapeHtml(labels.printSub)}</div>
 //     </div>
 //     <div>
@@ -4451,7 +4451,7 @@ const buildGeneralLedgerHtml = (params: {
 <body>
   <div class="header">
     <div>
-      <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+      <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
       <div class="company-sub">${escapeHtml(labels.printSub)}</div>
     </div>
     <div>

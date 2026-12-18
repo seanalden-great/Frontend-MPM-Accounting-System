@@ -4295,7 +4295,7 @@
 //       "bmp_settings_general_v1"
 //     );
 //     return {
-//       name: cached?.setting?.name || "PT. BERLIAN MANDIRI PERKASA",
+//       name: cached?.setting?.name || "PT. MEKATATA PERKASA MAKMUR",
 //       address:
 //         cached?.setting?.address ||
 //         "Jl. Contoh Alamat Perusahaan No. 123, Kota Anda",
@@ -5261,7 +5261,7 @@
 //                 <div className="w-[28%]">
 //                   <p className="m-0">Hormat Kami,</p>
 //                   <div className="border-t border-[#333] mt-12 w-[90%] mx-auto pt-1 font-bold text-[10px]">
-//                     PT. Berlian Mandiri Perkasa
+//                     PT. Mekatata Perkasa Makmur
 //                   </div>
 //                 </div>
 //               </div>
@@ -5638,7 +5638,7 @@
 //     );
 //     const src = apiCompany ?? settingsCache?.setting;
 //     return {
-//       name: src?.name || "PT. BERLIAN MANDIRI PERKASA",
+//       name: src?.name || "PT. MEKATATA PERKASA MAKMUR",
 //       address:
 //         src?.address || "Jl. Contoh Alamat Perusahaan No. 123, Kota Anda",
 //       phone: src?.phone || "(021) 1234-5678",
@@ -7050,11 +7050,11 @@ export default function SalesDeliveryPage() {
     );
     const src = apiCompany ?? settingsCache?.setting;
     return {
-      name: src?.name || "PT. BERLIAN MANDIRI PERKASA",
+      name: src?.name || "PT. MEKATATA PERKASA MAKMUR",
       address:
         src?.address || "Jl. Contoh Alamat Perusahaan No. 123, Kota Anda",
       phone: src?.phone || "(021) 1234-5678",
-      email: src?.email || "admin@berlianmandiri.com",
+      email: src?.email || "admin@mekatataperkasamakmur.com",
     };
   }, [apiCompany]);
 

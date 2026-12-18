@@ -2177,7 +2177,7 @@
 //             <div className="p-8 text-black text-xs font-sans">
 //               <div className="border-b-2 border-blue-800 pb-3 mb-5 flex justify-between items-end">
 //                 <div className="text-xl font-black text-blue-800">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-base font-bold text-right">
 //                   {ledgerPrint.reportTitle}
@@ -2919,7 +2919,7 @@
 //             <div className="p-8 text-black text-xs font-sans">
 //               <div className="border-b-2 border-blue-800 pb-3 mb-5 flex justify-between items-end">
 //                 <div className="text-xl font-black text-blue-800">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-base font-bold text-right">
 //                   {ledgerPrint.reportTitle}
@@ -3720,7 +3720,7 @@
 //             <div className="p-8 text-black text-xs font-sans">
 //               <div className="border-b-2 border-blue-800 pb-3 mb-5 flex justify-between items-end">
 //                 <div className="text-xl font-black text-blue-800">
-//                   PT. BERLIAN MANDIRI PERKASA
+//                   PT. MEKATATA PERKASA MAKMUR
 //                 </div>
 //                 <div className="text-base font-bold text-right">
 //                   {ledgerPrint.reportTitle}
@@ -4037,7 +4037,7 @@
 // </head>
 // <body>
 //   <div class="header">
-//     <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+//     <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
 //     <div class="doc-title">${escapeHtml(data.reportTitle)}</div>
 //   </div>
 
@@ -4900,7 +4900,7 @@ const buildLedgerHtml = (
 </head>
 <body>
   <div class="header">
-    <div class="company-name">PT. BERLIAN MANDIRI PERKASA</div>
+    <div class="company-name">PT. MEKATATA PERKASA MAKMUR</div>
     <div class="doc-title">${escapeHtml(data.reportTitle)}</div>
   </div>
 
