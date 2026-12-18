@@ -221,8 +221,8 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4 font-sans py-10">
       <div className="bg-white max-w-md w-full rounded-2xl shadow-xl overflow-hidden">
-        <div className="bg-slate-900 p-8 text-center">
-          <h1 className="text-2xl font-bold text-orange-400">
+        <div className="bg-blue-900 p-8 text-center">
+          <h1 className="text-2xl font-bold text-red-400">
             PT Mekatata Perkasa Makmur
           </h1>
           <p className="text-slate-400 mt-2 text-sm">Pendaftaran Akun Baru</p>
