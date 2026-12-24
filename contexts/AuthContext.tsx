@@ -614,6 +614,339 @@
 //   return ctx;
 // }
 
+// // contexts/AuthContext.tsx
+// import {
+//   createContext,
+//   useContext,
+//   useEffect,
+//   useState,
+//   useCallback,
+//   useRef,
+//   type ReactNode,
+// } from "react";
+// import { useNavigate } from "react-router-dom";
+// import api from "../src/lib/api";
+// import { clearSwrCacheByPrefix } from "../src/lib/swrCache";
+// import {
+//   IDLE_TIMEOUT_MS,
+//   LAST_ACTIVITY_KEY,
+//   clearAuthStorageSync,
+//   consumeIdleLogoutNotice,
+//   getStoredToken,
+//   isIdleExpired,
+//   markIdleLogoutNotice,
+//   touchLastActivity,
+// } from "../src/lib/idleSession";
+
+// export type AuthUser = {
+//   id: number;
+//   name?: string;
+//   full_name?: string | null;
+//   username?: string;
+//   email?: string | null;
+//   role?: string;
+//   role_permissions?: unknown;
+//   [key: string]: unknown;
+// };
+
+// type AuthContextValue = {
+//   token: string | null;
+//   user: AuthUser | null;
+//   loading: boolean;
+//   setUser: (u: AuthUser | null) => void;
+//   login: (token: string, userData: AuthUser) => void;
+//   logout: (options?: { reason?: "manual" | "idle" }) => void;
+//   refreshUser: () => Promise<void>;
+// };
+
+// const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+
+// const readInitialAuthSync = (): {
+//   token: string | null;
+//   user: AuthUser | null;
+// } => {
+//   const storedToken = getStoredToken();
+//   if (!storedToken) {
+//     return { token: null, user: null };
+//   }
+
+//   // Cek batas idle 15 menit SEBELUM frame pertama dirender (anti-flash Dashboard)
+//   if (isIdleExpired()) {
+//     clearAuthStorageSync();
+//     markIdleLogoutNotice();
+//     return { token: null, user: null };
+//   }
+
+//   const rawUser =
+//     localStorage.getItem("user") || localStorage.getItem("auth_user");
+//   if (!rawUser) {
+//     return { token: storedToken, user: null };
+//   }
+
+//   try {
+//     return { token: storedToken, user: JSON.parse(rawUser) as AuthUser };
+//   } catch {
+//     return { token: storedToken, user: null };
+//   }
+// };
+
+// export function AuthProvider({ children }: { children: ReactNode }) {
+//   const navigate = useNavigate();
+
+//   const initialAuthRef = useRef<{
+//     token: string | null;
+//     user: AuthUser | null;
+//   } | null>(null);
+//   if (initialAuthRef.current === null) {
+//     initialAuthRef.current = readInitialAuthSync();
+//   }
+
+//   const [token, setTokenState] = useState<string | null>(
+//     () => initialAuthRef.current!.token
+//   );
+//   const [user, setUserState] = useState<AuthUser | null>(
+//     () => initialAuthRef.current!.user
+//   );
+//   const [loading, setLoading] = useState<boolean>(
+//     () =>
+//       Boolean(initialAuthRef.current!.token) &&
+//       initialAuthRef.current!.user === null
+//   );
+
+//   const idleTimerRef = useRef<number | null>(null);
+//   const lastTouchRef = useRef<number>(0);
+
+//   const setUser = useCallback((u: AuthUser | null) => {
+//     setUserState(u);
+//     if (u) {
+//       localStorage.setItem("user", JSON.stringify(u));
+//     } else {
+//       localStorage.removeItem("user");
+//       localStorage.removeItem("auth_user");
+//     }
+//   }, []);
+
+//   // LOGOUT INSTAN (0ms TANPA JEDA)
+//   const logout = useCallback(
+//     (options?: { reason?: "manual" | "idle" }) => {
+//       const reason = options?.reason ?? "manual";
+
+//       if (idleTimerRef.current !== null) {
+//         window.clearTimeout(idleTimerRef.current);
+//         idleTimerRef.current = null;
+//       }
+
+//       // 1. Hapus seluruh sesi & cache lokal SECARA SINKRON
+//       const tokenToRevoke = clearAuthStorageSync();
+//       clearSwrCacheByPrefix("bmp_");
+
+//       if (reason === "idle") {
+//         markIdleLogoutNotice();
+//       }
+
+//       // 2. Kosongkan state & langsung arahkan ke /login SAAT ITU JUGA
+//       setTokenState(null);
+//       setUserState(null);
+//       setLoading(false);
+//       navigate("/login", {
+//         replace: true,
+//         state: reason === "idle" ? { idleExpired: true } : undefined,
+//       });
+
+//       // 3. Revoke token di backend di latar belakang (fire-and-forget)
+//       if (tokenToRevoke) {
+//         void api
+//           .post(
+//             "/auth/logout",
+//             {},
+//             {
+//               headers: { Authorization: `Bearer ${tokenToRevoke}` },
+//             }
+//           )
+//           .catch(() => {
+//             // Abaikan error jaringan karena sesi lokal sudah dibersihkan
+//           });
+//       }
+//     },
+//     [navigate]
+//   );
+
+//   const login = useCallback(
+//     (newToken: string, userData: AuthUser) => {
+//       localStorage.setItem("token", newToken);
+//       localStorage.setItem("auth_token", newToken);
+//       localStorage.setItem("user", JSON.stringify(userData));
+//       consumeIdleLogoutNotice();
+//       touchLastActivity();
+
+//       setTokenState(newToken);
+//       setUserState(userData);
+//       setLoading(false);
+//       navigate("/", { replace: true });
+//     },
+//     [navigate]
+//   );
+
+//   const refreshUser = useCallback(async () => {
+//     const activeToken = getStoredToken();
+//     if (!activeToken) {
+//       setTokenState(null);
+//       setUserState(null);
+//       setLoading(false);
+//       return;
+//     }
+
+//     if (isIdleExpired()) {
+//       logout({ reason: "idle" });
+//       return;
+//     }
+
+//     try {
+//       const res = await api.get("/auth/me", { params: { refresh: 1 } });
+//       const freshUser: AuthUser | undefined = res.data?.data ?? res.data?.user;
+//       if (freshUser) {
+//         setUser(freshUser);
+//       }
+//     } catch {
+//       logout({ reason: "manual" });
+//     } finally {
+//       setLoading(false);
+//     }
+//   }, [logout, setUser]);
+
+//   // Sinkronisasi awal & event settings-updated (RBAC / Profile)
+//   useEffect(() => {
+//     if (getStoredToken()) {
+//       void refreshUser();
+//     } else {
+//       setLoading(false);
+//     }
+
+//     const handleSettingsUpdated = () => {
+//       if (getStoredToken()) {
+//         void refreshUser();
+//       }
+//     };
+//     window.addEventListener("settings-updated", handleSettingsUpdated);
+//     return () =>
+//       window.removeEventListener("settings-updated", handleSettingsUpdated);
+//   }, [refreshUser]);
+
+//   // AUTO-LOGOUT 15 MENIT TERPUSAT (REAL-TIME + TAB RESUME + CROSS-TAB SYNC)
+//   useEffect(() => {
+//     if (!token) return;
+
+//     const scheduleTimer = () => {
+//       if (idleTimerRef.current !== null) {
+//         window.clearTimeout(idleTimerRef.current);
+//       }
+
+//       const raw = localStorage.getItem(LAST_ACTIVITY_KEY);
+//       const last = raw ? Number(raw) : Date.now();
+//       const remaining = IDLE_TIMEOUT_MS - (Date.now() - last);
+
+//       if (remaining <= 0) {
+//         logout({ reason: "idle" });
+//         return;
+//       }
+
+//       idleTimerRef.current = window.setTimeout(() => {
+//         if (isIdleExpired()) {
+//           logout({ reason: "idle" });
+//         } else {
+//           scheduleTimer();
+//         }
+//       }, remaining);
+//     };
+
+//     const recordActivity = () => {
+//       const now = Date.now();
+//       if (isIdleExpired(now)) {
+//         logout({ reason: "idle" });
+//         return;
+//       }
+//       if (now - lastTouchRef.current >= 5000) {
+//         lastTouchRef.current = now;
+//         touchLastActivity(now);
+//       }
+//       scheduleTimer();
+//     };
+
+//     const handleVisibilityOrFocus = () => {
+//       if (document.visibilityState === "visible") {
+//         if (isIdleExpired()) {
+//           logout({ reason: "idle" });
+//         } else {
+//           scheduleTimer();
+//         }
+//       }
+//     };
+
+//     const handleStorageSync = (e: StorageEvent) => {
+//       if (
+//         (e.key === "token" || e.key === "auth_token") &&
+//         !getStoredToken()
+//       ) {
+//         setTokenState(null);
+//         setUserState(null);
+//         navigate("/login", { replace: true });
+//         return;
+//       }
+//       if (e.key === LAST_ACTIVITY_KEY) {
+//         scheduleTimer();
+//       }
+//     };
+
+//     if (!localStorage.getItem(LAST_ACTIVITY_KEY)) {
+//       touchLastActivity();
+//     }
+//     scheduleTimer();
+
+//     const activityEvents: (keyof WindowEventMap)[] = [
+//       "mousedown",
+//       "keydown",
+//       "scroll",
+//       "touchstart",
+//       "pointerdown",
+//     ];
+//     activityEvents.forEach((ev) =>
+//       window.addEventListener(ev, recordActivity, { passive: true })
+//     );
+//     document.addEventListener("visibilitychange", handleVisibilityOrFocus);
+//     window.addEventListener("focus", handleVisibilityOrFocus);
+//     window.addEventListener("storage", handleStorageSync);
+
+//     return () => {
+//       if (idleTimerRef.current !== null) {
+//         window.clearTimeout(idleTimerRef.current);
+//         idleTimerRef.current = null;
+//       }
+//       activityEvents.forEach((ev) =>
+//         window.removeEventListener(ev, recordActivity)
+//       );
+//       document.removeEventListener("visibilitychange", handleVisibilityOrFocus);
+//       window.removeEventListener("focus", handleVisibilityOrFocus);
+//       window.removeEventListener("storage", handleStorageSync);
+//     };
+//   }, [token, logout, navigate]);
+
+//   return (
+//     <AuthContext.Provider
+//       value={{ token, user, loading, setUser, login, logout, refreshUser }}
+//     >
+//       {children}
+//     </AuthContext.Provider>
+//   );
+// }
+
+// export function useAuth() {
+//   const ctx = useContext(AuthContext);
+//   if (!ctx) {
+//     throw new Error("useAuth harus digunakan di dalam AuthProvider");
+//   }
+//   return ctx;
+// }
+
 // contexts/AuthContext.tsx
 import {
   createContext,
@@ -638,14 +971,19 @@ import {
   touchLastActivity,
 } from "../src/lib/idleSession";
 
+export type RolePermissionsMap = Record<string, Record<string, string[]>>;
+
 export type AuthUser = {
   id: number;
   name?: string;
   full_name?: string | null;
   username?: string;
   email?: string | null;
+  phone?: string | null;
   role?: string;
-  role_permissions?: unknown;
+  permissions?: string;
+  email_notifications?: boolean;
+  role_permissions?: RolePermissionsMap | null;
   [key: string]: unknown;
 };
 
@@ -657,6 +995,7 @@ type AuthContextValue = {
   login: (token: string, userData: AuthUser) => void;
   logout: (options?: { reason?: "manual" | "idle" }) => void;
   refreshUser: () => Promise<void>;
+  canAction: (action: "C" | "R" | "U" | "D", moduleName: string) => boolean;
 };
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -726,6 +1065,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Helper RBAC seragam sesuai format role_permissions dari Backend Go
+  const canAction = useCallback(
+    (action: "C" | "R" | "U" | "D", moduleName: string): boolean => {
+      const role = user?.role || "Staff";
+      const rolePerms = user?.role_permissions;
+
+      if (!rolePerms || Object.keys(rolePerms).length === 0) {
+        return true;
+      }
+
+      const roleData = rolePerms[role];
+      if (!roleData) return false;
+
+      if (Array.isArray(roleData)) {
+        return (roleData as unknown as string[]).includes(moduleName);
+      }
+
+      return Boolean(roleData[moduleName]?.includes(action));
+    },
+    [user]
+  );
+
   // LOGOUT INSTAN (0ms TANPA JEDA)
   const logout = useCallback(
     (options?: { reason?: "manual" | "idle" }) => {
@@ -739,6 +1100,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // 1. Hapus seluruh sesi & cache lokal SECARA SINKRON
       const tokenToRevoke = clearAuthStorageSync();
       clearSwrCacheByPrefix("bmp_");
+      clearSwrCacheByPrefix("mpm_");
 
       if (reason === "idle") {
         markIdleLogoutNotice();
@@ -753,7 +1115,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         state: reason === "idle" ? { idleExpired: true } : undefined,
       });
 
-      // 3. Revoke token di backend di latar belakang (fire-and-forget)
+      // 3. Panggil endpoint /auth/logout di latar belakang (fire-and-forget)
       if (tokenToRevoke) {
         void api
           .post(
@@ -763,9 +1125,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               headers: { Authorization: `Bearer ${tokenToRevoke}` },
             }
           )
-          .catch(() => {
-            // Abaikan error jaringan karena sesi lokal sudah dibersihkan
-          });
+          .catch(() => {});
       }
     },
     [navigate]
@@ -803,12 +1163,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     try {
       const res = await api.get("/auth/me", { params: { refresh: 1 } });
-      const freshUser: AuthUser | undefined = res.data?.data ?? res.data?.user;
+      const freshUser: AuthUser | undefined = res.data?.user ?? res.data?.data;
       if (freshUser) {
         setUser(freshUser);
       }
-    } catch {
-      logout({ reason: "manual" });
+    } catch (err: unknown) {
+      const status = (err as { response?: { status?: number } })?.response
+        ?.status;
+      // Hanya force logout jika token ditolak/kedaluwarsa (401)
+      if (status === 401) {
+        logout({ reason: "manual" });
+      }
     } finally {
       setLoading(false);
     }
@@ -932,7 +1297,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ token, user, loading, setUser, login, logout, refreshUser }}
+      value={{
+        token,
+        user,
+        loading,
+        setUser,
+        login,
+        logout,
+        refreshUser,
+        canAction,
+      }}
     >
       {children}
     </AuthContext.Provider>

@@ -193,14 +193,43 @@ export default function RegisterPage() {
     setErrorMsg("");
     setSuccessMsg("");
 
+    // try {
+    //   const res = await api.post("/auth/register", {
+    //     full_name: formData.full_name.trim(),
+    //     username: formData.username.trim(),
+    //     email: formData.email.trim() || null,
+    //     password: formData.password,
+    //     role: formData.role,
+    //   });
+
+    //   const message =
+    //     res.data?.message || "Akun berhasil didaftarkan! Silakan Login.";
+    //   setSuccessMsg(message);
+
+    //   setTimeout(() => {
+    //     navigate("/login", { state: { successMsg: message } });
+    //   }, 1500);
+    // } catch (error: unknown) {
+    //   setErrorMsg(
+    //     extractApiError(error, "Gagal mendaftarkan akun. Silakan coba lagi.")
+    //   );
+    // } finally {
+    //   setIsLoading(false);
+    // }
+
     try {
-      const res = await api.post("/auth/register", {
+      const trimmedEmail = formData.email.trim();
+      const payload: Record<string, string> = {
         full_name: formData.full_name.trim(),
         username: formData.username.trim(),
-        email: formData.email.trim() || null,
         password: formData.password,
         role: formData.role,
-      });
+      };
+      if (trimmedEmail) {
+        payload.email = trimmedEmail;
+      }
+
+      const res = await api.post("/auth/register", payload);
 
       const message =
         res.data?.message || "Akun berhasil didaftarkan! Silakan Login.";
