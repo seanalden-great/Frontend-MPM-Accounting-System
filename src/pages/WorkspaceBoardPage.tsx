@@ -4873,7 +4873,7 @@ export default function WorkspaceBoardPage() {
 
           <div className="hidden sm:flex items-center gap-1.5 pl-2 border-l border-white/20">
             <LayoutGrid className="w-4 h-4 text-sky-300" />
-            <span className="font-bold text-sm tracking-tight text-white">BMP Workspace</span>
+            <span className="font-bold text-sm tracking-tight text-white">MPM Workspace</span>
           </div>
         </div>
 
@@ -4971,7 +4971,7 @@ export default function WorkspaceBoardPage() {
               className="text-base font-extrabold text-white hover:bg-white/15 px-2.5 py-1 rounded-lg transition-colors"
               title="Klik untuk ubah nama board"
             >
-              {activeBoard?.name || "PT BMP Accounting"}
+              {activeBoard?.name || "PT MPM Accounting"}
             </button>
           )}
 
@@ -6083,7 +6083,7 @@ export default function WorkspaceBoardPage() {
                       type="text"
                       value={cardRefDraft}
                       onChange={(e) => setCardRefDraft(e.target.value)}
-                      placeholder={tr("workspace.refCodePlaceholder", "Cth: 001/KBD-BMP/XII/2026")}
+                      placeholder={tr("workspace.refCodePlaceholder", "Cth: 001/KBD-MPM/XII/2026")}
                       className="flex-1 px-3 py-2 text-xs font-mono font-bold rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-700 outline-none focus:ring-2 focus:ring-blue-500"
                     />
                     <button
